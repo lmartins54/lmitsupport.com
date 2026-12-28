@@ -7,6 +7,8 @@
   "assets": {
     "directory": "./public"
   },
+  // Required by Workers Builds preview deploys (`npx wrangler preview`).
+  "previews": {},
   "observability": {
     "enabled": true,
     "logs": {
