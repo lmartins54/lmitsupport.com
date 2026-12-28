@@ -226,9 +226,11 @@ p{margin:0 0 1em;}
 }
 .slide.on{ opacity:1; visibility:visible; }
 .slide-in{ position:relative; z-index:3; max-width:min(100%,940px); }
-@media (min-width:1101px){
-  .slide-in{ max-width:min(48%, 560px); }
-  .slide .lede{ max-width:42ch; }
+@media (min-width:901px){
+  .slide-in{ max-width:min(940px, calc(100% - min(34vw, 400px) - 72px)); }
+}
+@media (min-width:901px) and (max-width:1200px){
+  .slide .lede{ max-width:46ch; }
 }
 .slide .tag, .slide .display, .slide .lede, .slide .cta{ opacity:0; transform:translateY(26px); }
 .slide.on .tag{ animation:rise .8s var(--ease) .08s forwards; }
@@ -237,14 +239,18 @@ p{margin:0 0 1em;}
 .slide.on .cta{ animation:rise .9s var(--ease) .42s forwards; }
 @keyframes rise{ to{ opacity:1; transform:none; } }
 .slide .display{ margin:22px 0 26px; }
-.slide h1.display{ font-size:clamp(2rem,4.2vw,3.7rem); line-height:.98; }
+.slide h1.display{
+  font-size:clamp(2.2rem,4.6vw,4.15rem);
+  letter-spacing:-.038em;
+  line-height:1.04;
+}
 .slide .lede{ color:#d6d6d6; }
 .cta{ display:flex; flex-wrap:wrap; gap:14px; margin-top:34px; }
 
 /* hero globe — dotted world map on a sphere, drag to spin */
 .globe-wrap{
   position:absolute; right:calc(var(--pad) * -.05); top:50%; transform:translateY(-50%);
-  width:min(42vw,480px); aspect-ratio:1; z-index:1;
+  width:min(34vw,400px); aspect-ratio:1; z-index:1;
   display:flex; align-items:center; justify-content:center;
 }
 .globe-glow{
@@ -260,7 +266,7 @@ p{margin:0 0 1em;}
   opacity:0; transition:opacity .4s var(--ease); pointer-events:none;
 }
 .globe-wrap:hover .globe-hint{ opacity:1; }
-@media (max-width:1100px){ .globe-wrap{ display:none; } }
+@media (max-width:900px){ .globe-wrap{ display:none; } }
 
 
 /* hero rail */
@@ -450,7 +456,7 @@ select{ appearance:none; background-image:linear-gradient(45deg,transparent 50%,
     <article class="slide on" data-slide="0">
       <div class="wrap slide-in">
         <span class="tag">East Taunton and Taunton, MA</span>
-        <h1 class="display">IT support, computer<br>&amp; electronics repair<br>in East Taunton<br>and Taunton, MA</h1>
+        <h1 class="display">IT support, computer &amp; electronics repair<br>in East Taunton and Taunton, MA</h1>
         <p class="lede">Small-business IT support and home computer repair for East Taunton, Taunton and nearby towns. We keep office systems running and get household PCs, Wi-Fi and devices working again.</p>
         <div class="cta">
           <a class="btn" href="#contact">Get a free quote</a>
@@ -938,7 +944,7 @@ select{ appearance:none; background-image:linear-gradient(45deg,transparent 50%,
     var canvas = document.getElementById("globeCanvas");
     var wrap = document.getElementById("globeWrap");
     if(!canvas || !wrap) return;
-    if(!window.matchMedia("(min-width:1101px)").matches) return;
+    if(!window.matchMedia("(min-width:901px)").matches) return;
     var ctx = canvas.getContext("2d");
 
     /* deterministic pseudo-random, stable per point index (no Math.random reshuffle) */
