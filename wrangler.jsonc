@@ -1,0 +1,23 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // Must match the existing Cloudflare Worker connected to this GitHub repo.
+  "name": "lmitsupport",
+  "compatibility_date": "2026-12-28",
+  // Serve only public site files. Repo config such as wrangler.jsonc and README stay private.
+  "assets": {
+    "directory": "./public"
+  },
+  // Required by Workers Builds preview deploys (`npx wrangler preview`).
+  "previews": {},
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    }
+  }
+}
