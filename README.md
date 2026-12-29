@@ -4,7 +4,7 @@ Static website for LM IT, served by the existing Cloudflare Worker `lmitsupport`
 
 ## Layout
 
-- `public/` — files that are published (`index.html`, `sitemap.xml`, `robots.txt`)
+- `public/` — files that are published (`index.html`, `pricing.html`, `styles.css`, `favicon.svg`, `sitemap.xml`, `robots.txt`)
 - `wrangler.jsonc` — Worker name and asset directory (not served publicly)
 
 ## Local preview
